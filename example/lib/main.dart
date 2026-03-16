@@ -44,10 +44,14 @@ class _MyHomePageState extends State<MyHomePage> {
             GestureDetector(
                 onTap: () async {
                   //Click to edit
-                  ExampleDemo.show(
+                  if (mounted) {
+                    ExampleDemo.show(
                       context: context,
                       imageData: await AssertUtils.readImageByByteData(
-                          'assets/images/cat.png'));
+                        'cat.png',
+                      ),
+                    );
+                  }
                 },
                 child: Container(
                   width: double.maxFinite,
